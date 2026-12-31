@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Little Surprise For Anushka · 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000;color:#fff;font:500 clamp(18px,4.8vw,23px)/1.65 'Cormorant Garamond','Tiro Devanagari Hindi',serif}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:4}
+.ch{position:fixed;inset:0;display:none;overflow:hidden auto;padding:78px 20px 120px;text-align:center;perspective:1200px}
+.ch.on{display:flex;animation:scene 1.2s ease both}
+.in{margin:auto;width:100%;max-width:640px}
+.ch.out{display:flex;animation:out .5s forwards}
+@keyframes scene{from{opacity:0;transform:scale(1.12);filter:blur(10px)}}
+@keyframes out{to{opacity:0;transform:scale(.9);filter:blur(8px)}}
+h1,h2,h3,button,small{font-family:Cinzel,serif}
+.g{background:linear-gradient(100deg,#8a6420,#f7e3a1 30%,#c99a3b 50%,#fff2c4 70%,#a57a2c);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250%}}
+h1{font-size:clamp(38px,12vw,88px);line-height:1.15}
+h2{font-size:clamp(24px,7vw,42px);line-height:1.3;margin-bottom:20px}
+p{margin:14px 0}
+.r{opacity:0;animation:up 1.3s ease forwards;animation-delay:var(--d,.4s)}
+@keyframes up{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+button{background:#000;color:#f3d98b;border:1px solid #c99a3b;border-radius:40px;padding:12px 20px;font-size:14px;cursor:pointer;box-shadow:0 0 16px #c99a3b55}
+button:hover,button:focus-visible{background:#c99a3b;color:#000}
+button:disabled{opacity:.25;pointer-events:none}
+nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:18px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000 40%)}
+small{font-size:12px;color:#e9c46a}
+#bar{position:fixed;top:0;left:0;height:3px;background:#e9c46a;box-shadow:0 0 12px #f7e3a1;transition:width .8s;z-index:6}
+#snd{position:fixed;z-index:6;top:14px;right:12px;display:flex;gap:8px}
+#snd button{padding:7px 12px;font-size:12px}
+/* 1 envelope */
+.env{position:relative;width:min(300px,82vw);height:190px;margin:70px auto 34px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:perspective(600px) translateY(-10px) rotateY(9deg)}}
+.env i{position:absolute;inset:0;display:block;border:1px solid #c99a3b}
+.back{background:#171207;box-shadow:0 0 45px #c99a3b55}
+.env .paper{inset:12px 14px;background:#f7e8bd;color:#4b3405;font:800 22px/160px Cinzel,serif;transition:transform 1s 1s;z-index:1}
+.front{background:linear-gradient(35deg,#2b200a,#0d0a03);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{background:linear-gradient(#8a6420,#3b2b0c);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform 1s,z-index 0s .5s;z-index:3}
+.seal{position:absolute;z-index:4;left:calc(50% - 30px);top:82px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0b5,#c99a3b 45%,#6d4b10);color:#402b02;font:800 26px/60px Cinzel,serif;animation:glow 2s infinite;transition:opacity .4s}
+@keyframes glow{50%{box-shadow:0 0 35px 8px #e9c46a99}}
+.open .flap{transform:perspective(600px) rotateX(180deg);z-index:0}.open .paper{transform:translateY(-85px)}.open .seal{opacity:0}
+/* shared visuals */
+.halo{text-shadow:none;filter:drop-shadow(0 0 22px #e9c46a99)}
+.beam{position:fixed;left:50%;top:-30%;width:70vmin;height:140%;margin-left:-35vmin;background:linear-gradient(#f7e3a144,transparent 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:sway 6s ease-in-out infinite;pointer-events:none}
+@keyframes sway{50%{transform:rotate(7deg)}}
+svg{display:block;margin:0 auto 18px;max-width:100%;overflow:visible}
+.draw{fill:none;stroke:#e9c46a;stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 4s forwards;filter:drop-shadow(0 0 6px #e9c46a)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.star{fill:#fff2c4;animation:tw 1.8s infinite alternate}
+@keyframes tw{to{opacity:.25}}
+.loop{stroke-width:5;stroke-dasharray:60 14;animation:run 3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-740}}
+.letter{border:1px solid #c99a3b;padding:26px 20px;background:linear-gradient(160deg,#1c1506,#050401);box-shadow:0 0 40px #c99a3b44,inset 0 0 0 6px #000,inset 0 0 0 7px #c99a3b66;transform-origin:top;animation:unfold 1.8s .3s both}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-105deg)}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cards div{min-height:135px;display:grid;place-content:center;padding:10px;border:1px solid #c99a3b;border-radius:14px;background:linear-gradient(145deg,#2a1f08,#000);font:500 16px/1.5 Cinzel,serif;color:#f7e3a1;animation:flip 1.2s var(--d) both}
+.cards b{font-size:30px}
+@keyframes flip{from{opacity:0;transform:rotateY(180deg) scale(.6)}}
+.fly{width:200px;animation:float 3s ease-in-out infinite}
+.w{transform-origin:100px 80px;animation:flap .9s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.35)}}
+.cal{position:relative;width:180px;height:180px;margin:0 auto 26px;perspective:700px}
+.cal div{position:absolute;inset:0;border:2px solid #c99a3b;border-top-width:30px;border-radius:14px;background:#0c0903;display:grid;place-content:center;font:800 46px Cinzel,serif;color:#f3d98b}
+.cal div+div{transform-origin:top;backface-visibility:hidden;animation:page 1.8s 1.4s forwards}
+@keyframes page{to{transform:rotateX(180deg)}}
+.year{position:relative;height:150px;transform-style:preserve-3d}
+.year h1{position:absolute;width:100%;font-size:clamp(70px,24vw,150px);backface-visibility:hidden;animation:turn 2.5s 1s both}
+.year h1+h1{animation-name:come}
+@keyframes turn{to{transform:rotateY(180deg) scale(.5);opacity:0}}
+@keyframes come{from{transform:rotateY(-180deg) scale(.5);opacity:0}}
+.trail{position:fixed;left:-60%;width:60%;height:2px;background:linear-gradient(90deg,transparent,#f7e3a1);box-shadow:0 0 14px #e9c46a;animation:zip 2.4s var(--d) infinite}
+@keyframes zip{to{transform:translate(280vw,-90px)}}
+.big{font-weight:800;color:#f3d98b;text-shadow:0 1px #c99a3b,0 3px #9b7426,0 5px #6d4f15,0 7px #3f2d09,0 0 35px #e9c46a;animation:pop 1.6s var(--d,.2s) both}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotateX(80deg)}}
+/* 12, 13 */
+.seq .s{opacity:0;transform:translateY(30px) scale(.94);transition:1.2s}
+.seq .s.show{opacity:1;transform:none}
+.scene{width:100%;max-width:420px;overflow:hidden}
+.sun{animation:rise 7s ease-out both}
+@keyframes rise{from{transform:translateY(95px);opacity:.2}}
+.books{display:flex;flex-direction:column;align-items:center;margin:8px 0 24px}
+.books i{height:17px;border:1px solid #e9c46a;border-left-width:12px;border-radius:3px;background:#181106;animation:up 1s var(--d) both}
+.hi{font-family:'Tiro Devanagari Hindi',serif;line-height:1.9}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><div id="bar"></div>
+<div id="snd"><button id="play">▶ Music</button><button id="mute">🔊 Mute</button></div>
+
+<main>
+<section class="ch on"><div class="in">
+<h3 class="g">THE 13 CHAPTERS OF A BEAUTIFUL FRIENDSHIP</h3><small>A Little Surprise For Anushka · 2027</small>
+<div class="env" id="env"><i class="back"></i><i class="paper">2027</i><i class="front"></i><i class="flap"></i><span class="seal">A</span></div>
+<p class="r">Anushka, this isn't just another New Year wish...</p>
+<button id="open">OPEN YOUR SURPRISE</button>
+</div></section>
+
+<section class="ch"><div class="beam"></div><div class="in"><div class="halo"><h1 class="g r">ANUSHKA</h1></div><p class="r" style="--d:1.6s">Some surprises are made with a little extra love and effort.</p></div></section>
+
+<section class="ch" data-fx="fall"><div class="in"><h2 class="g">Before The Year Ends</h2><h1 class="g r">2026</h1><p class="r" style="--d:1.3s">Goodbye, 2026.</p><p class="r" style="--d:2.4s">Thank you for every memory and experience that made this year meaningful. We carry the best of them with us.</p></div></section>
+
+<section class="ch"><div class="in"><h2 class="g">Some People Are Special</h2>
+<svg width="320" viewBox="0 0 320 200"><path class="draw" d="M20 150L75 70L140 105L185 30L235 95L300 50M140 105L170 175L235 95"/><g class="star"><circle cx="20" cy="150" r="4"/><circle cx="75" cy="70" r="6"/><circle cx="140" cy="105" r="4"/><circle cx="185" cy="30" r="7"/><circle cx="235" cy="95" r="5"/><circle cx="300" cy="50" r="4"/><circle cx="170" cy="175" r="5"/></g></svg>
+<p class="r" style="--d:1.5s">Some people enter our lives unexpectedly, but slowly become a beautiful part of our journey.</p></div></section>
+
+<section class="ch"><div class="in"><h2 class="g">The Meaning of Friendship</h2>
+<svg width="280" viewBox="0 0 280 130"><path class="draw loop" d="M140 65C190-5 265 5 265 65S190 135 140 65C90-5 15 5 15 65S90 135 140 65Z"/></svg>
+<p class="r">Friendship is not about talking every single day. It's about having a special place for someone in your heart, no matter how busy life gets.</p></div></section>
+
+<section class="ch"><div class="in"><h2 class="g">A Thank You Note</h2><div class="letter"><p class="r" style="--d:1.8s">Thank you, Anushka, for being a beautiful part of my life. Thank you for the smiles, conversations and little moments that make friendship special.</p></div></div></section>
+
+<section class="ch"><div class="in"><h2 class="g">Things I Wish For You</h2><div class="cards">
+<div style="--d:.3s"><b>✨</b>Endless Happiness</div><div style="--d:.8s"><b>🏆</b>Success in Every Dream</div><div style="--d:1.3s"><b>🕊️</b>Peace in Every Situation</div><div style="--d:1.8s"><b>💫</b>Beautiful Memories Forever</div></div></div></section>
+
+<section class="ch"><div class="in"><h2 class="g">Never Stop Smiling</h2>
+<svg class="fly" viewBox="0 0 200 160"><g class="w" fill="#c99a3b" stroke="#fff2c4" stroke-width="2"><path d="M98 75C70 5 5 5 15 55C20 90 65 90 98 80C55 85 30 120 55 142C80 155 96 115 98 85Z"/><path d="M102 75C130 5 195 5 185 55C180 90 135 90 102 80C145 85 170 120 145 142C120 155 104 115 102 85Z"/></g><path stroke="#fff2c4" stroke-width="4" fill="none" d="M100 55V125M100 55Q90 30 78 28M100 55Q110 30 122 28"/></svg>
+<p class="r">Never lose your beautiful smile. Keep believing in yourself, keep growing and never let difficult days take away your happiness.</p></div></section>
+
+<section class="ch"><div class="in"><h2 class="g">Your New Chapter</h2><div class="cal"><div>2027</div><div>2026</div></div><p class="r" style="--d:2.6s">A new year means new opportunities, new dreams and another chance to become the person you always wanted to be.</p></div></section>
+
+<section class="ch"><i class="trail" style="top:25%;--d:0s"></i><i class="trail" style="top:50%;--d:.8s"></i><i class="trail" style="top:80%;--d:1.5s"></i><div class="in"><h2 class="g">A New Beginning</h2><div class="year"><h1 class="g">2026</h1><h1 class="g">2027</h1></div><p class="r" style="--d:3.5s">One story closes. A golden one begins.</p></div></section>
+
+<section class="ch" data-fx="fire"><div class="in"><h1 class="big">HAPPY<br>NEW YEAR<br>2027</h1><h1 class="big" style="--d:1.4s">ANUSHKA</h1><p class="r" style="--d:2.6s">May this year bring you happiness, success, peace and countless reasons to smile.</p></div></section>
+
+<section class="ch"><div class="in seq">
+<svg class="scene" viewBox="0 0 400 260"><defs><radialGradient id="s"><stop stop-color="#fff2c4"/><stop offset=".35" stop-color="#e9a93b"/><stop offset="1" stop-color="#e9a93b" stop-opacity="0"/></radialGradient></defs>
+<circle class="sun" cx="200" cy="95" r="120" fill="url(#s)"/>
+<g fill="#100c04" stroke="#e9c46a" stroke-width="2"><path d="M165 80Q200 20 235 80ZM200 50V25l20 7-20 7M90 115L200 75L310 115ZM80 115H320V130H80ZM95 130h14v45H95zM130 130h14v45h-14zM165 130h14v45h-14zM221 130h14v45h-14zM256 130h14v45h-14zM291 130h14v45h-14zM75 175H325V188H75Z"/></g>
+<path d="M185 188H215L330 260H70Z" fill="#e9c46a" opacity=".35"/><path class="draw" d="M200 260V190M70 260L185 188M330 260L215 188"/></svg>
+<div class="books"><i style="width:120px;--d:.9s"></i><i style="width:145px;--d:.6s"></i><i style="width:170px;--d:.3s"></i></div>
+<h2 class="g s">DEAR ANUSHKA...</h2>
+<h1 class="g s">FUTURE IAS OFFICER</h1>
+<h2 class="s">YOUR DREAM IS WORTH EVERY EFFORT.</h2>
+<h2 class="g s hi">एक दिन तुम्हारा सपना जरूर चमकेगा...</h2>
+<p class="s hi">आज जो सपना तुम अपनी आंखों में लेकर चल रही हो, कल वही तुम्हारी पहचान बन सकता है।</p>
+<p class="s hi">रास्ता आसान नहीं होगा, कभी थकान होगी, कभी खुद पर शक भी होगा। लेकिन याद रखना, तुम्हारी मंजिल तुम्हारी मेहनत से ही बनेगी।</p>
+<p class="s hi">दूसरों से अपनी तुलना मत करना। अपनी रफ्तार से आगे बढ़ना। हर दिन थोड़ा सीखना, थोड़ा बेहतर बनना और अपने लक्ष्य को कभी नजरों से ओझल मत होने देना।</p>
+<h2 class="g s">ONE DAY...</h2>
+<h1 class="big s" style="animation:none">ANUSHKA, IAS</h1>
+<p class="s">May your hard work become your identity.</p>
+<h2 class="g s">I BELIEVE IN YOUR DREAM.</h2>
+</div></section>
+
+<section class="ch" data-fx="fire"><div class="in seq"><h2 class="g">One Last Message</h2><div class="letter hi">
+<p class="s">Dear Anushka,</p>
+<p class="s">नया साल तुम्हारे लिए सिर्फ कैलेंडर की तारीखें न बदले, बल्कि तुम्हारी जिंदगी में ऐसी खुशियां लेकर आए जिन्हें तुम हमेशा याद रखो।</p>
+<p class="s">हमेशा खुश रहना, अपने सपनों को पूरा करना और अपनी प्यारी-सी मुस्कान कभी मत खोना।</p>
+<p class="s">तुम्हारे IAS बनने का सपना एक दिन हकीकत बने, यही मेरी दिल से दुआ है।</p>
+<p class="s">Happy New Year 2027!</p>
+<p class="s">From Your Best Friend ❤️</p></div>
+<h2 class="g s" style="margin-top:30px">STAY HAPPY. KEEP SHINING. KEEP DREAMING.</h2>
+<button class="s" id="replay">↻ REPLAY EXPERIENCE</button></div></section>
+</main>
+
+<nav><button id="prev">‹ Previous</button><small id="num"></small><button id="next">Next ›</button></nav>
+
+<script>
+const $=id=>document.getElementById(id),S=[...document.querySelectorAll('.ch')];
+let n=0,timers=[],auto=true,fx='';
+const later=(f,t)=>timers.push(setTimeout(f,t));
+
+function go(i){
+ if(i<0||i>12||i===n)return;
+ timers.forEach(clearTimeout);timers=[];
+ const old=S[n];n=i;const s=S[n];
+ S.forEach(x=>x.classList.remove('on','out'));
+ old.classList.add('out');setTimeout(()=>old.classList.remove('out'),500);
+ $('env').classList.remove('open');
+ s.querySelectorAll('.s').forEach(e=>e.classList.remove('show'));
+ s.classList.add('on');s.scrollTop=0;auto=true;fx=s.dataset.fx||'';
+ s.querySelectorAll('.seq .s').forEach((e,k)=>later(()=>{
+  e.classList.add('show');
+  if(auto&&k>(n==11?0:2))e.scrollIntoView({behavior:'smooth',block:'center'});
+ },1200+k*(n==11?2600:2000)));
+ ui();
+}
+function ui(){
+ $('num').textContent=`Chapter ${n+1} of 13`;
+ $('bar').style.width=(n+1)/13*100+'%';
+ $('prev').disabled=n==0;$('next').disabled=n==12;
+}
+S.forEach(s=>['touchstart','wheel'].forEach(v=>s.addEventListener(v,()=>auto=false,{passive:true})));
+$('next').onclick=()=>{startMusic();go(n+1)};
+$('prev').onclick=()=>go(n-1);
+$('replay').onclick=()=>go(0);
+$('open').onclick=()=>{startMusic();$('env').classList.add('open');timers.forEach(clearTimeout);later(()=>go(1),2600)};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(n+1);if(e.key=='ArrowLeft')go(n-1)});
+
+/* music: a soft music box made in the browser, so no audio file is needed */
+let ac,vol,step=0,muted=false;
+const notes=[523,659,784,988,880,784,659,587,440,523,659,880,784,659,587,494];
+function note(f,d,v){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(vol);o.start(t);o.stop(t+d)}
+function startMusic(){
+ if(ac)return;
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ac=new A();vol=ac.createGain();vol.gain.value=muted?0:1;vol.connect(ac.destination);ac.resume();
+ setInterval(()=>{if(ac.state!='running')return;note(notes[step%16],2,.12);if(step%4==0)note([131,147,110,123][(step/4)%4],2.5,.09);step++},480);
+ $('play').textContent='❚❚ Pause';
+}
+$('play').onclick=()=>{
+ if(!ac)return startMusic();
+ const run=ac.state=='running';run?ac.suspend():ac.resume();
+ $('play').textContent=run?'▶ Music':'❚❚ Pause';
+};
+$('mute').onclick=()=>{muted=!muted;if(vol)vol.gain.value=muted?0:1;$('mute').textContent=muted?'🔇 Unmute':'🔊 Mute'};
+
+/* particles, cursor trail, fireworks */
+const c=$('c'),x=c.getContext('2d');let W,H,sparks=[],tick=0;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+const R=Math.random,dust=Array.from({length:90},()=>({x:R(),y:R(),r:R()*1.8+.4,v:R()*.0007+.0002,p:R()*7}));
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse')for(let i=0;i<2;i++)sparks.push({x:e.clientX,y:e.clientY,a:R()-.5,b:R(),l:35,h:45})});
+function burst(){const px=R()*W,py=R()*H*.6+40,h=[42,48,36,52][R()*4|0];for(let i=0;i<60;i++){const q=i/60*6.283,v=R()*3+1;sparks.push({x:px,y:py,a:Math.cos(q)*v,b:Math.sin(q)*v,l:70,h})}}
+function draw(){
+ x.clearRect(0,0,W,H);tick++;
+ for(const d of dust){
+  d.y+=fx=='fall'?d.v*6:-d.v;if(d.y<0)d.y=1;if(d.y>1)d.y=0;
+  x.globalAlpha=.35+.35*Math.sin(tick/30+d.p);x.fillStyle='#f3d98b';
+  x.beginPath();x.arc(d.x*W,d.y*H,d.r*(fx=='fall'?1.6:1),0,7);x.fill();
+ }
+ if(fx=='fire'&&tick%40==1)burst();
+ sparks=sparks.filter(p=>p.l-->0);
+ for(const p of sparks){p.x+=p.a;p.y+=p.b;p.b+=.025;x.globalAlpha=Math.min(1,p.l/40);x.fillStyle=`hsl(${p.h} 90% ${60+R()*30}%)`;x.fillRect(p.x,p.y,2.5,2.5)}
+ requestAnimationFrame(draw);
+}
+ui();draw();
+</script>
+</body>
+</html>
